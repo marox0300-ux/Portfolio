@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CoreX Ai - Professional Responsive Platform</title>
+    <style>
+        /* تعريف المتغيرات للوضع الليلي (الافتراضي) */
+        :root {
+            --primary: #8b5cf6;
+            --primary-hover: #7c3aed;
+            --bg: #000000;
+            --card-bg: #0a0a0a;
+            --border: #1a1a1a;
+            --text-gray: #888888;
+            --text-main: #ffffff;
+            --nav-bg: #000000;
+            --footer-bg: #000000;
+            --badge-bg: #111111;
+            --promo-bg: #1e1129;
+            --promo-border: #2d1b3d;
+            --gift-bg: #2d1b3d;
+            --transition: all 0.3s ease;
+        }
+
+        /* تعريف المتغيرات للوضع النهاري (الفاتح) */
+        [data-theme="light"] {
+            --bg: #f9fafb;
+            --card-bg: #ffffff;
+            --border: #e5e7eb;
+            --text-gray: #6b7280;
+            --text-main: #111827;
+            --nav-bg: #ffffff;
+            --footer-bg: #ffffff;
+            --badge-bg: #f3f4f6;
+            --promo-bg: #f3e8ff;
+            --promo-border: #e9d5ff;
+            --gift-bg: #e9d5ff;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* 1. Promo Banner */
+        .promo-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: var(--promo-bg);
+            padding: 10px 5%;
+            border-bottom: 1px solid var(--promo-border);
+            flex-wrap: wrap;
+            gap: 10px;
+            transition: var(--transition);
+        }
+        .promo-right { display: flex; align-items: center; gap: 10px; order: 2; }
+        .promo-left { display: flex; align-items: center; gap: 15px; order: 1; }
+        .gift-circle { 
+            background: var(--gift-bg); width: 30px; height: 30px; border-radius: 50%; 
+            display: flex; align-items: center; justify-content: center;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .btn-apply { 
+            background: var(--primary); color: white; border: none; padding: 6px 16px; 
+            border-radius: 8px; font-weight: bold; cursor: pointer; transition: var(--transition);
+        }
+        .btn-apply:hover { background: var(--primary-hover); transform: translateY(-2px); }
+
+        /* 2. Developer Tag */
+        .dev-tag { text-align: center; color: var(--primary); font-size: 11px; padding: 5px 0; background: var(--nav-bg); letter-spacing: 1px; }
+
+        /* 3. Navbar */
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 5%;
+            background: var(--nav-bg);
+            border-bottom: 1px solid var(--border);
+            position: sticky; top: 0; z-index: 1000;
+            transition: var(--transition);
+        }
+        .nav-right { display: flex; align-items: center; gap: 10px; order: 2; }
+        .nav-left { display: flex; align-items: center; gap: 15px; order: 1; }
+        .nav-links { display: flex; align-items: center; gap: 20px; }
+        
+        @media (max-width: 768px) {
+            .nav-links { display: none; } 
+        }
+
+        .logo-text { color: var(--primary); font-weight: bold; font-size: 22px; }
+        .logo-box { 
+            background: var(--primary); width: 35px; height: 35px; border-radius: 10px; 
+            display: flex; align-items: center; justify-content: center; font-size: 20px; color: white;
+        }
+        .btn-nav { 
+            background: var(--primary); color: white; border: none; padding: 10px 20px; 
+            border-radius: 12px; font-weight: bold; cursor: pointer; transition: var(--transition);
+            display: flex; align-items: center; gap: 8px;
+        }
+        .btn-nav:hover { box-shadow: 0 0 15px rgba(139, 92, 246, 0.4); }
+
+        /* 4. Hero Section */
+        .hero { text-align: center; padding: 80px 20px; }
+        .hero-badge { 
+            display: inline-block; background: var(--badge-bg); border: 1px solid var(--border); 
+            padding: 6px 18px; border-radius: 25px; font-size: 12px; margin-bottom: 30px; direction: rtl;
+        }
+        .hero-title { color: var(--primary); font-size: clamp(32px, 8vw, 56px); font-weight: bold; margin: 0; }
+        .hero-subtitle { font-size: clamp(24px, 6vw, 44px); font-weight: bold; margin: 15px 0; direction: rtl; }
+        .hero-desc { 
+            color: var(--text-gray); max-width: 700px; margin: 25px auto; 
+            font-size: 15px; line-height: 1.8; direction: rtl;
+        }
+
+        .hero-btns { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+        .btn-outline { 
+            background: transparent; border: 1px solid var(--border); color: var(--text-main); 
+            padding: 14px 30px; border-radius: 12px; cursor: pointer; transition: var(--transition);
+        }
+        .btn-outline:hover { border-color: var(--primary); background: rgba(139, 92, 246, 0.05); }
+
+        /* Stats Grid */
+        .stats-grid { 
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); 
+            gap: 15px; max-width: 800px; margin: 60px auto 0; direction: rtl;
+        }
+        .stat-card { 
+            background: var(--badge-bg); border: 1px solid var(--border); padding: 20px; border-radius: 15px; 
+            transition: var(--transition);
+        }
+        .stat-card:hover { border-color: var(--primary); transform: translateY(-5px); }
+        .stat-val { color: var(--primary); font-weight: bold; font-size: 20px; display: block; }
+        .stat-lab { color: var(--text-gray); font-size: 12px; }
+
+        /* 5. Pricing Section */
+        .pricing { padding: 100px 5%; text-align: center; }
+        .pricing-grid { 
+            display: flex; justify-content: center; gap: 25px; flex-wrap: wrap; 
+            margin-top: 50px; direction: rtl;
+        }
+        .p-card { 
+            background: var(--card-bg); border: 1px solid var(--border); border-radius: 24px; 
+            padding: 40px 30px; width: 320px; text-align: right; position: relative;
+            transition: var(--transition);
+        }
+        .p-card:hover { transform: scale(1.02); }
+        .p-card.featured { border-color: var(--primary); box-shadow: 0 10px 30px rgba(139, 92, 246, 0.1); }
+        .featured-tag { 
+            position: absolute; top: -14px; left: 50%; transform: translateX(-50%); 
+            background: var(--primary); color: white; font-size: 12px; padding: 4px 18px; border-radius: 12px; 
+        }
+
+        .price-text { font-size: 40px; font-weight: bold; margin: 25px 0; }
+        .price-text span { font-size: 16px; color: var(--text-gray); }
+        .p-list { list-style: none; padding: 0; margin-bottom: 40px; }
+        .p-list li { margin-bottom: 15px; font-size: 14px; color: var(--text-gray); display: flex; align-items: center; gap: 10px; }
+        .p-list li::before { content: '✓'; color: var(--primary); font-weight: bold; }
+
+        /* Custom Plan Box */
+        .custom-box {
+            max-width: 1000px; margin: 60px auto; border: 1px dashed var(--primary); background: var(--card-bg);
+            border-radius: 25px; padding: 30px 40px; display: flex; 
+            justify-content: space-between; align-items: center; direction: rtl;
+            flex-wrap: wrap; gap: 20px; text-align: right;
+        }
+
+        /* 6. CoreX Builder Section */
+        .builder-wrap {
+            max-width: 1100px; margin: 80px auto; background: var(--card-bg);
+            border: 1px solid var(--border); border-radius: 30px; padding: 50px;
+            display: flex; gap: 50px; align-items: center; flex-wrap: wrap;
+        }
+        .builder-code { 
+            flex: 1; min-width: 300px; background: #0d0d0d; padding: 30px; 
+            border-radius: 20px; border: 1px solid var(--border); position: relative;
+        }
+        .builder-info { flex: 1; min-width: 300px; text-align: right; direction: rtl; }
+        .code-snippet { font-family: monospace; color: #d1d1d1; line-height: 1.7; font-size: 14px; text-align: left; direction: ltr; }
+
+        /* 7. Bots & Contact */
+        .bots-container { padding: 80px 5%; text-align: center; }
+        .bots-flex { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 40px; direction: rtl; }
+        .bot-item { 
+            background: var(--card-bg); border: 1px solid var(--border); border-radius: 20px; 
+            padding: 35px; width: 100%; max-width: 500px; text-align: right; transition: var(--transition);
+        }
+        .bot-item:hover { border-color: var(--primary); }
+
+        .contact-card {
+            max-width: 850px; margin: 80px auto; background: var(--card-bg);
+            border: 1px solid var(--border); border-radius: 30px; padding: 60px 40px;
+            text-align: center; direction: rtl;
+        }
+        .btn-wa { 
+            background: var(--primary); color: white; padding: 15px 40px; border-radius: 15px; 
+            text-decoration: none; display: inline-flex; align-items: center; gap: 12px; 
+            font-weight: bold; margin-top: 30px; transition: var(--transition);
+        }
+        .btn-wa:hover { transform: scale(1.05); box-shadow: 0 5px 20px rgba(139, 92, 246, 0.3); }
+
+        /* 8. Footer */
+        .footer-main {
+            border-top: 1px solid var(--border); padding: 80px 5% 30px; 
+            background: var(--footer-bg); display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; direction: rtl;
+        }
+        .footer-col h4 { margin-bottom: 25px; font-size: 18px; color: var(--text-main); }
+        .footer-col a { display: block; color: var(--text-gray); text-decoration: none; margin-bottom: 12px; transition: var(--transition); }
+        .footer-col a:hover { color: var(--primary); padding-right: 5px; }
+
+        /* Modal Settings */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            display: none; 
+            justify-content: center; align-items: center;
+            z-index: 9999; backdrop-filter: blur(5px);
+        }
+
+        .auth-card {
+            background-color: var(--card-bg);
+            width: 100%; max-width: 420px;
+            padding: 40px 30px; border-radius: 20px; border: 1px solid var(--border);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            text-align: center; color: var(--text-main);
+            max-height: 95vh; overflow-y: auto;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute; top: 15px; right: 15px;
+            background: none; border: none; font-size: 24px;
+            color: var(--text-gray); cursor: pointer;
+        }
+
+        .icon-header {
+            background-color: #7c69ef; color: white;
+            width: 55px; height: 55px; border-radius: 12px;
+            display: flex; justify-content: center; align-items: center;
+            margin: 0 auto 15px; font-size: 26px;
+        }
+
+        .auth-card h2 { font-size: 22px; color: var(--text-main); margin-bottom: 5px; }
+        .sub-text { font-size: 14px; color: var(--text-gray); margin-bottom: 25px; }
+
+        .input-group { text-align: right; margin-bottom: 15px; direction: rtl; }
+        .input-group label { display: block; font-size: 13px; color: var(--text-main); margin-bottom: 8px; font-weight: 600; }
+        
+        .input-group input {
+            width: 100%; padding: 12px 15px; border: 1px solid var(--border);
+            border-radius: 10px; background-color: var(--bg);
+            text-align: right; outline: none; color: var(--text-main); font-size: 14px;
+        }
+        .input-group input::placeholder { color: var(--text-gray); }
+
+        .phone-input-container { display: flex; gap: 10px; direction: ltr; }
+        .phone-input-container input { flex: 3; text-align: left; }
+        .country-code {
+            flex: 1; background-color: var(--bg); border: 1px solid var(--border);
+            border-radius: 10px; display: flex; align-items: center;
+            justify-content: center; font-size: 14px; color: var(--text-main);
+        }
+
+        .hint { font-size: 10px; color: var(--text-gray); margin-top: 5px; }
+
+        .submit-btn {
+            width: 100%; padding: 15px;
+            background: linear-gradient(to right, #6a82fb, #9b6ef3);
+            border: none; border-radius: 10px; color: white;
+            font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 20px;
+        }
+
+        .footer-link { margin-top: 20px; font-size: 13px; color: var(--text-gray); }
+        .footer-link a { color: #7c69ef; text-decoration: none; font-weight: bold; }
+
+        @media (max-width: 600px) {
+            .hero { padding: 50px 15px; }
+            .builder-wrap { padding: 30px 20px; }
+            .custom-box { text-align: center; justify-content: center; }
+            .navbar { padding: 10px 5%; }
+            .promo-banner { font-size: 12px; justify-content: center; }
+            .auth-card { width: 90%; padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="modal-overlay" id="authModal">
+        <div class="auth-card">
+            <button class="close-modal" onclick="toggleModal()">&times;</button>
+            <div class="icon-header">💻</div>
+            
+            <div id="registerView">
+                <h2>إنشاء حساب جديد</h2>
+                <p class="sub-text">انضم إلى CoreX AI Platform</p>
+                <form onsubmit="registerUser(event)">
+                    <div class="input-group">
+                        <label>الاسم الكامل</label>
+                        <input type="text" id="regName" placeholder="أدخل اسمك الكامل" required>
+                    </div>
+                    <div class="input-group">
+                        <label>اسم المستخدم</label>
+                        <input type="text" id="regUsername" placeholder="username" required>
+                        <p class="hint">حروف إنجليزية وأرقام فقط</p>
+                    </div>
+                    <div class="input-group">
+                        <label>رقم الهاتف</label>
+                        <div class="phone-input-container">
+                            <input type="text" id="regPhone" placeholder="1234567890" required>
+                            <div class="country-code">+20 ▾</div>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>كلمة السر</label>
+                        <input type="password" id="regPass" placeholder="********" required>
+                    </div>
+                    <div class="input-group">
+                        <label>تأكيد كلمة السر</label>
+                        <input type="password" id="regPassConfirm" placeholder="********" required>
+                    </div>
+                    <button type="submit" class="submit-btn">إنشاء حساب</button>
+                </form>
+                <div class="footer-link">
+                    لديك حساب بالفعل؟ <a href="#" onclick="switchView('login')">تسجيل الدخول</a>
+                </div>
+            </div>
+
+            <div id="loginView" style="display: none;">
+                <h2>تسجيل الدخول</h2>
+                <p class="sub-text">مرحباً بعودتك إلى CoreX</p>
+                <form onsubmit="loginUser(event)">
+                    <div class="input-group">
+                        <label>اسم المستخدم</label>
+                        <input type="text" id="loginUsername" placeholder="username" required>
+                    </div>
+                    <div class="input-group">
+                        <label>كلمة السر</label>
+                        <input type="password" id="loginPass" placeholder="********" required>
+                    </div>
+                    <button type="submit" class="submit-btn">تسجيل الدخول</button>
+                </form>
+                <div class="footer-link">
+                    ليس لديك حساب؟ <a href="#" onclick="switchView('register')">إنشاء حساب جديد</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="promo-banner" id="promo">
+        <div class="promo-left">
+            <button style="background:none; border:none; color:var(--text-gray); font-size:22px; cursor:pointer;" onclick="document.getElementById('promo').style.display='none'">&times;</button>
+            <button class="btn-apply" onclick="applyDiscount()">تطبيق الخصم</button>
+        </div>
+        <div class="promo-right">
+            <span style="direction: rtl;">أهلاً بك 👋 وجدنا لك خصماً خاصاً على الخطط</span>
+            <div class="gift-circle">🎁</div>
+        </div>
+    </div>
+
+    <div class="dev-tag">DEVELOPED BY: ABDULRAHMAN MUHAMMED</div>
+
+    <nav class="navbar">
+        <div class="nav-left">
+            <button class="btn-nav" id="navLoginBtn" onclick="toggleModal()">جرّب الآن مجاناً</button>
+            <div class="nav-links">
+                <span id="themeToggleBtn" onclick="toggleTheme()" style="cursor:pointer; font-size: 18px;" title="تغيير المظهر">☀️</span>
+                <a href="#" style="color:var(--text-main); text-decoration:none; font-size:14px;">CoreX Builder 🔧</a>
+                <a href="#" style="color:var(--text-main); text-decoration:none; font-size:14px;">التوثيق 📄</a>
+            </div>
+        </div>
+        <div class="nav-right">
+            <span class="logo-text">CoreX Ai</span>
+            <div class="logo-box">✨</div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-badge">✨ منصة متكاملة للذكاء الاصطناعي</div>
+        <h1 class="hero-title">CoreX Ai</h1>
+        <h2 class="hero-subtitle">الوصول لكل نماذج الذكاء الاصطناعي</h2>
+        <div style="font-size: clamp(18px, 4vw, 26px); color: var(--text-gray); direction: rtl;">من مكان واحد</div>
+        <p class="hero-desc">توفر لك CoreX Ai وصولاً احترافياً لأقوى نماذج الذكاء الاصطناعي العالمية من خلال واجهة برمجة تطبيقات واحدة. مصممة من المطورين وللمطورين لبناء مستقبل أفضل.</p>
+        <div class="hero-btns">
+            <button class="btn-nav" style="padding: 16px 45px; font-size: 16px;" onclick="toggleModal()">جرّب الآن مجاناً ➔</button>
+            <button class="btn-outline">اطلع على الخطط</button>
+        </div>
+        <div class="stats-grid">
+            <div class="stat-card"><span class="stat-val">متعددة</span><span class="stat-lab">API Keys</span></div>
+            <div class="stat-card"><span class="stat-val">20+</span><span class="stat-lab">نماذج AI</span></div>
+            <div class="stat-card"><span class="stat-val">مجاني</span><span class="stat-lab">Builder Tool</span></div>
+            <div class="stat-card"><span class="stat-val">Telegram</span><span class="stat-lab">تكامل مباشر</span></div>
+        </div>
+    </section>
+
+    <section class="pricing">
+        <h2 style="font-size: 36px; direction: rtl; margin-bottom: 10px; color: var(--text-main);">اختر الخطة المناسبة لك</h2>
+        <p style="color:var(--text-gray); direction: rtl;">نقدم لك خططاً مرنة تبدأ من التجربة المجانية وصولاً للمشاريع الضخمة</p>
+        <div class="pricing-grid">
+            <div class="p-card">
+                <h3 style="margin:0;">Basic Plan 💠</h3>
+                <div class="price-text">مجاني</div>
+                <ul class="p-list">
+                    <li>50 Requests شهرياً</li>
+                    <li>1 API Key فعال</li>
+                    <li>GPT, Gemini, DeepSeek</li>
+                    <li>دخول للـ CoreX Builder</li>
+                </ul>
+                <button class="btn-outline" style="width:100%;" onclick="toggleModal()">ابدأ التجربة</button>
+            </div>
+            <div class="p-card featured">
+                <div class="featured-tag">الأكثر طلباً 🔥</div>
+                <h3 style="margin:0;">Pro Plan ✨</h3>
+                <div class="price-text">480 ج.م <span>/ شهرياً</span></div>
+                <ul class="p-list">
+                    <li>1500 Requests شهرياً</li>
+                    <li>5 API Keys فعالة</li>
+                    <li>جميع الموديلات العالمية</li>
+                    <li>دعم تقني VIP</li>
+                </ul>
+                <button class="btn-nav" style="width:100%; border-radius:12px;" onclick="toggleModal()">اشترك الآن</button>
+            </div>
+            <div class="p-card">
+                <h3 style="margin:0;">Go Plan 🚀</h3>
+                <div class="price-text">899 ج.م <span>/ شهرياً</span></div>
+                <ul class="p-list">
+                    <li>5000 Requests شهرياً</li>
+                    <li>15 API Keys فعالة</li>
+                    <li>أولوية الوصول للموديلات الجديدة</li>
+                    <li>تقارير استهلاك متقدمة</li>
+                </ul>
+                <button class="btn-outline" style="width:100%;" onclick="toggleModal()">انطلق الآن</button>
+            </div>
+        </div>
+        <div class="custom-box">
+            <div>
+                <div style="font-weight: bold; font-size: 22px; color: var(--primary);">Custom Plan - صمم خطتك</div>
+                <div style="color: var(--text-gray); font-size: 14px; margin-top: 5px;">هل تحتاج مواصفات خاصة؟ نحن هنا لتلبية احتياجات مشروعك بدقة.</div>
+            </div>
+            <button class="btn-nav">تواصل معنا الآن</button>
+        </div>
+    </section>
+
+    <section class="builder-wrap">
+        <div class="builder-code">
+            <div style="color:var(--text-gray); font-size:12px; margin-bottom:15px; text-align:right; direction:rtl;">Live Preview 🔧</div>
+            <div class="code-snippet">
+                <span style="color: #8b5cf6;">&lt;div</span> class=<span style="color: #ce9178;">"corex-container"</span><span style="color: #8b5cf6;">&gt;</span><br>
+                &nbsp;&nbsp;<span style="color: #8b5cf6;">&lt;h1&gt;</span>CoreX AI System<span style="color: #8b5cf6;">&lt;/h1&gt;</span><br>
+                <span style="color: #8b5cf6;">&lt;/div&gt;</span><br>
+                <span style="color: #6a9955;">/* Built with CoreX Builder */</span>
+            </div>
+        </div>
+        <div class="builder-info">
+            <div style="background:var(--badge-bg); padding:5px 15px; border-radius:20px; font-size:11px; display:inline-block; margin-bottom:20px; color: var(--text-main);">⚡ أداة المطورين الذكية</div>
+            <h2 class="hero-title" style="font-size: 34px; text-align: right;">CoreX Builder</h2>
+            <p style="color:var(--text-gray); font-size:14px; margin: 20px 0;">أداة ثورية تتيح لك كتابة كود برمجياتك بمساعدة الذكاء الاصطناعي، مع إمكانية المعاينة اللحظية وتصدير الكود مباشرة لمشروعك.</p>
+            <div style="margin: 25px 0; color: var(--text-main);">
+                <div style="margin-bottom:12px;">✅ دعم كامل لـ HTML/CSS/JS</div>
+                <div style="margin-bottom:12px;">✅ ذكاء اصطناعي مدمج للبرمجة</div>
+            </div>
+            <button class="btn-nav">🔑 فتح الأداة مجاناً</button>
+        </div>
+    </section>
+
+    <section class="bots-container">
+        <h2 style="font-size: 32px; direction: rtl; color: var(--text-main);">تكاملات تليجرام</h2>
+        <div class="bots-flex">
+            <div class="bot-item">
+                <h3 style="color: var(--primary);">CoreX AI Analytics Bot</h3>
+                <p style="color:var(--text-gray); font-size:14px;">تابع استهلاك الـ API الخاص بك، واعرف عدد الطلبات المتبقية وتلقَ تنبيهات فورية عبر التليجرام.</p>
+                <button class="btn-outline" style="padding: 8px 25px;">دخول للبوت</button>
+            </div>
+            <div class="bot-item">
+                <h3 style="color: var(--primary);">CoreX AI Helper</h3>
+                <p style="color:var(--text-gray); font-size:14px;">مساعدك التقني المتوفر 24/7 للإجابة على استفساراتك حول الربط البرمجي والموديلات المتاحة.</p>
+                <button class="btn-outline" style="padding: 8px 25px;">دخول للبوت</button>
+            </div>
+        </div>
+        <div class="contact-card">
+            <div style="font-size: 50px; margin-bottom: 20px;">🚀</div>
+            <h2 style="margin:0; color: var(--text-main);">حوّل فكرتك إلى واقع</h2>
+            <p style="color: var(--text-gray); max-width: 600px; margin: 20px auto;">فريقنا من المبرمجين المحترفين جاهز لمساعدتك في بناء تطبيقاتك، بوتات تليجرام، أو أي نظام مخصص باستخدام CoreX Ai.</p>
+            <a href="https://wa.me/201015279147" class="btn-wa">تواصل مع المطور الآن 💬</a>
+        </div>
+    </section>
+
+    <footer class="footer-main">
+        <div class="footer-col" style="grid-column: span 1.5;">
+            <div class="logo-text" style="margin-bottom: 15px;">CoreX Ai ✨</div>
+            <p style="color:var(--text-gray); font-size: 13px; line-height: 1.6;">المنصة الأولى عربياً لتوفير خدمات الذكاء الاصطناعي المتقدمة للمطورين والشركات الناشئة بكفاءة عالية وأمان تام.</p>
+        </div>
+        <div class="footer-col">
+            <h4>روابط هامة</h4>
+            <a href="#">الأسعار</a>
+            <a href="#">التوثيق البرمجي</a>
+            <a href="#">CoreX Builder</a>
+        </div>
+        <div class="footer-col">
+            <h4>الدعم والتواصل</h4>
+            <a href="#">LinkedIn</a>
+            <a href="#">Telegram Support</a>
+            <a href="#">واتساب: 01015279147</a>
+        </div>
+    </footer>
+
+    <div style="text-align: center; padding: 25px; font-size: 12px; color: var(--text-gray); background: var(--footer-bg); border-top: 1px solid var(--border);">
+        حقوق النشر © 2026 CoreX Ai. جميع الحقوق محفوظة.
+    </div>
+
+    <script>
+        // --- دالة تغيير المظهر (فاتح / داكن) ---
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('corex_theme', newTheme);
+            const themeIcon = document.getElementById('themeToggleBtn');
+            themeIcon.textContent = newTheme === 'light' ? '🌙' : '☀️';
+        }
+
+        function initTheme() {
+            const savedTheme = localStorage.getItem('corex_theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            const themeIcon = document.getElementById('themeToggleBtn');
+            if(themeIcon) themeIcon.textContent = savedTheme === 'light' ? '🌙' : '☀️';
+        }
+
+        // --- التحكم في المودال ---
+        function toggleModal() {
+            const modal = document.getElementById('authModal');
+            if (modal.style.display === 'flex') {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto'; 
+            } else {
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden'; 
+            }
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('authModal');
+            if (event.target == modal) toggleModal();
+        }
+
+        function switchView(view) {
+            document.getElementById('registerView').style.display = (view === 'login') ? 'none' : 'block';
+            document.getElementById('loginView').style.display = (view === 'login') ? 'block' : 'none';
+        }
+
+        // --- نظام الربط مع لوحة التحكم (ADMIN LOGIC) ---
+
+        // 1. التسجيل (إرسال البيانات للأدمين)
+        function registerUser(e) {
+            e.preventDefault(); 
+            const name = document.getElementById('regName').value;
+            const username = document.getElementById('regUsername').value;
+            const phone = document.getElementById('regPhone').value;
+            const pass = document.getElementById('regPass').value;
+            const passConfirm = document.getElementById('regPassConfirm').value;
+
+            if(pass !== passConfirm) { alert('كلمات المرور غير متطابقة!'); return; }
+            
+            let users = JSON.parse(localStorage.getItem('corex_users')) || {};
+            if(users[username]) { alert('اسم المستخدم موجود بالفعل!'); return; }
+
+            // حفظ البيانات بما فيها الهاتف وخاصية الحظر الافتراضية
+            users[username] = { 
+                name: name, 
+                phone: phone, 
+                password: pass,
+                banned: false // سيتحكم فيها الأدمين من admin.html
+            };
+
+            localStorage.setItem('corex_users', JSON.stringify(users));
+            alert('تم إنشاء الحساب بنجاح!');
+            switchView('login');
+        }
+
+        // 2. تسجيل الدخول (فحص حالة الحظر)
+        function loginUser(e) {
+            e.preventDefault();
+            const username = document.getElementById('loginUsername').value;
+            const pass = document.getElementById('loginPass').value;
+            let users = JSON.parse(localStorage.getItem('corex_users')) || {};
+
+            if(users[username] && users[username].password === pass) {
+                
+                // فحص إذا كان المستخدم محظوراً من لوحة الإدارة
+                if(users[username].banned === true) {
+                    alert('🚫 عذراً، لقد تم حظر دخولك لهذا الموقع من قبل الإدارة.');
+                    return;
+                }
+
+                localStorage.setItem('corex_currentUser', JSON.stringify({ 
+                    username: username, 
+                    name: users[username].name 
+                }));
+                toggleModal();
+                updateUI();
+            } else {
+                alert('بيانات الدخول غير صحيحة!');
+            }
+        }
+
+        // 3. تحديث الواجهة والتحقق اللحظي من الحظر
+        function updateUI() {
+            const currentUser = JSON.parse(localStorage.getItem('corex_currentUser'));
+            const navBtn = document.getElementById('navLoginBtn');
+            
+            if(currentUser) {
+                // فحص حالة الحظر (لو تم حظره وهو يتصفح)
+                let users = JSON.parse(localStorage.getItem('corex_users')) || {};
+                if(users[currentUser.username] && users[currentUser.username].banned) {
+                    logoutSilently();
+                    return;
+                }
+
+                navBtn.innerHTML = `مرحباً، ${currentUser.name} <span style="margin: 0 8px; color:var(--text-gray);">|</span> <span onclick="logout()" style="cursor:pointer; font-size:12px; color:#ffb3b3;">خروج</span>`;
+                navBtn.onclick = null;
+            } else {
+                navBtn.innerHTML = 'جرّب الآن مجاناً';
+                navBtn.onclick = toggleModal;
+            }
+        }
+
+        function logout() {
+            if(confirm('هل تريد تسجيل الخروج؟')) {
+                localStorage.removeItem('corex_currentUser');
+                updateUI();
+            }
+        }
+
+        function logoutSilently() {
+            localStorage.removeItem('corex_currentUser');
+            alert('🚫 تم إنهاء جلستك بسبب الحظر.');
+            location.reload();
+        }
+
+        function applyDiscount() {
+            const promo = document.getElementById('promo');
+            promo.innerHTML = `<div class="promo-right" style="color: #4ade80; font-weight: bold; width:100%; text-align:center;">✓ تم تطبيق الخصم بنجاح لجميع الخطط!</div>`;
+        }
+
+        // تشغيل دوال التهيئة
+        window.onload = function() {
+            initTheme();
+            updateUI();
+        };
+    </script>
+</body>
+</html>
